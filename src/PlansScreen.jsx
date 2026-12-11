@@ -234,14 +234,12 @@ export default function PlansScreen({ session, status, billing, invitation = nul
   const hasOpenSub = !!sub && OPEN_STATUSES.includes(sub.status) && !courtesyExpired;
   // Solo se ofrece "Ir a la entrevista" si el Worker realmente da acceso; si no, el botón volvería a esta pantalla.
   const canEnter = hasOpenSub && billing?.entitlement?.allowed !== false;
-  const diagnosticoPaid = billing?.diagnostico?.status === 'pagada';
   const notice = subscriptionNotice(sub, billing?.entitlement);
 
   const views = (plans || []).map((p) => ({ plan: p, view: planView(p) }));
   const find = (key) => views.find((v) => v.plan.key === key);
   const subscriptionPlans = ['core', 'activo'].map(find).filter(Boolean);
   const elite = find('elite');
-  const diagnostico = find('diagnostico');
   const selectedView = selected ? find(selected) : null;
 
   const selectedKind = selectedView ? selectedView.plan.kind : null;
@@ -384,16 +382,6 @@ export default function PlansScreen({ session, status, billing, invitation = nul
               ))}
               {elite && <EliteCard view={elite.view} api={api} disabled={isMinor} />}
             </section>
-
-            {diagnostico && (
-              <section className="bl-extra" aria-label="Diagnóstico inicial">
-                <p className="bl-extra__lead">
-                  ¿No tenés análisis recientes? El Diagnóstico inicial no es obligatorio, pero te permite empezar con tus resultados
-                  al día.
-                </p>
-                <PlanCard item={diagnostico} selected={selected} onSelect={setSelected} blocked={blocked} paid={diagnosticoPaid} />
-              </section>
-            )}
 
             <section className="bl-pay">
               <details className="bl-terms">
