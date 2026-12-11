@@ -62,7 +62,6 @@ test('planes: Core y Activo con precio, Elite sin precio y con botón', async ()
   const t = text();
   assert.match(t, /\$59\.999/);
   assert.match(t, /\$139\.999/);
-  assert.match(t, /\$299\.999/);
   assert.match(t, /20 minutos de voz por mes/);
   assert.match(t, /45 minutos de voz por mes/);
   assert.ok(byText('button', 'Quiero ser Elite'));
@@ -92,31 +91,16 @@ test('pagar exige elegir plan Y aceptar los T&C; después abre el checkout con l
   await click(q('.bl-pay .pf-submit'));
   await tick(5);
   const checkout = calls.find((c) => c.path === '/checkout');
-  assert.deepEqual(checkout.body, { planKey: 'core', termsVersion: '2026-10-v1-borrador' });
+  assert.deepEqual(checkout.body, { planKey: 'core', termsVersion: '2026-12-v2-borrador' });
   assert.equal(redirected, 'https://mp.test/pre-1');
 });
 
-test('Diagnóstico: se puede elegir y paga por separado', async () => {
-  const calls = installFetch({
-    '/plans': { status: 200, body: { plans: PLANS } },
-    '/checkout': { status: 201, body: { kind: 'order', checkoutUrl: 'https://mp.test/pref-1', orderId: 'o1' } },
-  });
-  let redirected = null;
-  await mount(React.createElement(PlansScreen, { session, status: adult, redirect: (u) => { redirected = u; }, billing: { paymentsEnabled: true, paymentsMode: 'test', subscription: null, diagnostico: null } }));
-  await click(q('.bl-extra .bl-card button'));
-  await click(q('.bl-pay input[type="checkbox"]'));
-  assert.match(q('.bl-pay .pf-submit').textContent, /Pagar \$299\.999/);
-  await click(q('.bl-pay .pf-submit'));
-  await tick(5);
-  assert.equal(calls.find((c) => c.path === '/checkout').body.planKey, 'diagnostico');
-  assert.equal(redirected, 'https://mp.test/pref-1');
-});
-
-test('Diagnóstico ya pagado: figura "Pagado" y no se puede volver a comprar', async () => {
+test('Diagnóstico inicial: ya no se ofrece, aunque el Worker todavía lo devuelva', async () => {
   installFetch({ '/plans': { status: 200, body: { plans: PLANS } } });
-  await mount(React.createElement(PlansScreen, { session, status: adult, billing: { paymentsEnabled: true, paymentsMode: 'test', subscription: null, diagnostico: { status: 'pagada', orderId: 'o1' } } }));
-  assert.match(q('.bl-extra').textContent, /Pagado/);
-  assert.equal(q('.bl-extra .bl-card button'), null);
+  await mount(React.createElement(PlansScreen, { session, status: adult, billing: { paymentsEnabled: true, paymentsMode: 'test', subscription: null, diagnostico: null } }));
+  assert.equal(q('.bl-extra'), null);
+  assert.doesNotMatch(text(), /Diagn[oó]stico inicial/);
+  assert.doesNotMatch(text(), /299\.999/);
 });
 
 test('menor de 18: aviso claro y todo deshabilitado', async () => {
@@ -368,7 +352,7 @@ test('cupón: muestra el precio con descuento y paga con el código', async () =
   await click(q('.bl-pay input[type="checkbox"]'));
   await click(q('.bl-pay .pf-submit'));
   await tick(5);
-  assert.deepEqual(calls.find((c) => c.path === '/checkout').body, { planKey: 'core', termsVersion: '2026-10-v1-borrador', couponCode: 'regen-aaaa-bbbb' });
+  assert.deepEqual(calls.find((c) => c.path === '/checkout').body, { planKey: 'core', termsVersion: '2026-12-v2-borrador', couponCode: 'regen-aaaa-bbbb' });
   assert.equal(redirected(), 'https://mp.test/pre-9');
 });
 
@@ -408,21 +392,11 @@ test('cupón: al cambiar de plan se vuelve a verificar y, si no aplica, se saca 
   await click(byText('.bl-card button', 'Elegir'));        // Core
   await applyCode('REGEN-AAAA-BBBB');
   assert.ok(q('.bl-coupon__ok'));
-  await click(q('.bl-extra .bl-card button'));              // cambia a Diagnóstico
+  await click(document.querySelectorAll('.bl-card:not(.bl-card--elite) button')[1]); // cambia a Activo
   await tick(5);
   assert.equal(q('.bl-coupon__ok'), null);
   assert.match(q('.bl-coupon .pf-error').textContent, /no se puede usar en este plan/);
-  assert.match(q('.bl-pay .pf-submit').textContent, /Pagar \$299\.999/);
-});
-
-test('cupón en el Diagnóstico: muestra el monto con descuento', async () => {
-  await mountPlans({
-    '/coupons/validate': { status: 200, body: { valid: true, planKey: 'diagnostico', percentOff: 50, months: null, listPriceArs: 299999, finalPriceArs: 150000, free: false } },
-  });
-  await click(q('.bl-extra .bl-card button'));
-  await applyCode('REGEN-AAAA-BBBB');
-  assert.match(q('.bl-coupon__ok').textContent, /Pagás \$150\.000 en lugar de \$299\.999/);
-  assert.match(q('.bl-pay .pf-submit').textContent, /Pagar \$150\.000/);
+  assert.match(q('.bl-pay .pf-submit').textContent, /Suscribirme por \$139\.999/);
 });
 
 test('cupón gratis: no se va a Mercado Pago; vuelve por la pantalla de confirmación', async () => {

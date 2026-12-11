@@ -10,7 +10,7 @@
 // ANTES DE COBRAR CON CLAVES REALES hay que completar los datos entre corchetes
 // ([domicilio], [email de contacto], [teléfono o WhatsApp], [N]) y que lo revise un abogado.
 
-export const TERMS_VERSION = '2026-10-v1-borrador';
+export const TERMS_VERSION = '2026-12-v2-borrador';
 
 export const TERMS_SECTIONS = [
   {
@@ -25,7 +25,7 @@ export const TERMS_SECTIONS = [
   {
     title: '2. El servicio y su alcance',
     paragraphs: [
-      '2.1. Según el plan contratado, la suscripción puede incluir: entrevistas por voz con el asistente de REGEN, seguimiento con un coach, validación de tu ficha por un médico, paneles de análisis con extracción a domicilio y acceso a tu evolución dentro de la plataforma. El detalle de cada plan figura en la página de planes al momento de contratar.',
+      '2.1. Según el plan contratado, la suscripción puede incluir: entrevistas por voz con el asistente de REGEN, seguimiento con un coach, validación de tu ficha por un médico, paneles de análisis y acceso a tu evolución dentro de la plataforma. El detalle de cada plan figura en la página de planes al momento de contratar.',
       '2.2. REGEN acompaña hábitos y bienestar. No promete resultados: describe lo que incluye cada plan y el cuerpo de cada persona responde a su manera.',
       '2.3. El asistente no diagnostica ni indica tratamientos. La validación médica es una revisión de tu ficha por un profesional matriculado; no reemplaza la consulta con tu médico de cabecera ni la atención presencial cuando haga falta.',
       '2.4. REGEN no es un servicio de emergencias. Ante un síntoma grave o una urgencia, llamá al 107 o acudí a la guardia más cercana.',
@@ -38,10 +38,9 @@ export const TERMS_SECTIONS = [
       '3.2. Los planes Core y Activo se cobran por mes, por adelantado, a través de Mercado Pago. REGEN no recibe ni guarda los datos de tu tarjeta.',
       '3.3. La suscripción se renueva sola cada mes hasta que la des de baja. Cada cobro tiene su factura electrónica, que te llega por email.',
       '3.4. El plan Elite tiene cupos limitados y se contrata a través de un formulario de contacto. Sus condiciones particulares se acuerdan por escrito.',
-      '3.5. El Diagnóstico inicial es un pago único y no es una suscripción.',
-      '3.6. Si falla un cobro, Mercado Pago lo reintenta y te avisamos. Durante 7 días seguís usando el servicio con normalidad. Pasado ese plazo se suspenden las llamadas y las validaciones hasta que se regularice el pago. Tu ficha sigue disponible para que la consultes.',
-      '3.7. Cambios de precio. Te avisamos por email y en la plataforma con al menos 30 días de anticipación. El nuevo precio se aplica recién en el primer cobro posterior a ese plazo. Si no estás de acuerdo, podés darte de baja antes, sin costo.',
-      '3.8. Los cupones de descuento y los accesos de cortesía tienen las condiciones que se informan al otorgarlos y no son acumulables, salvo que se indique lo contrario.',
+      '3.5. Si falla un cobro, Mercado Pago lo reintenta y te avisamos. Durante 7 días seguís usando el servicio con normalidad. Pasado ese plazo se suspenden las llamadas y las validaciones hasta que se regularice el pago. Tu ficha sigue disponible para que la consultes.',
+      '3.6. Cambios de precio. Te avisamos por email y en la plataforma con al menos 30 días de anticipación. El nuevo precio se aplica recién en el primer cobro posterior a ese plazo. Si no estás de acuerdo, podés darte de baja antes, sin costo.',
+      '3.7. Los cupones de descuento y los accesos de cortesía tienen las condiciones que se informan al otorgarlos y no son acumulables, salvo que se indique lo contrario.',
     ],
   },
   {
@@ -51,18 +50,16 @@ export const TERMS_SECTIONS = [
       '4.2. Al pedir la baja te damos un código de trámite en el momento, en pantalla y por email. La baja corta los cobros siguientes. Seguís teniendo acceso hasta el final del período que ya pagaste.',
       '4.3. Botón de arrepentimiento. Tenés 10 días corridos desde que contrataste para arrepentirte, según el artículo 34 de la Ley 24.240 y el artículo 1110 del Código Civil y Comercial. Lo pedís desde el link “Botón de arrepentimiento”, con el mismo procedimiento y el mismo código de trámite.',
       '4.4. Si te arrepentís de una suscripción dentro de ese plazo, te devolvemos el total por el mismo medio de pago.',
-      '4.5. En el Diagnóstico inicial podés arrepentirte hasta 24 horas antes del turno de extracción.',
     ],
   },
   {
     title: '5. Uso del servicio y datos',
     paragraphs: [
       '5.1. Cada plan tiene un tope mensual de minutos de voz y de validaciones médicas, informado en la página de planes. Lo que no usás en el mes no se acumula para el siguiente.',
-      '5.2. Para empezar te pedimos que subas tus últimos análisis. Sos responsable de que lo que cargás sea tuyo y esté completo. Si no tenés análisis recientes, podés contratar el Diagnóstico inicial.',
-      '5.3. La extracción a domicilio se hace con turno previo, en la dirección que indiques, por personal de un laboratorio habilitado. Si no estás en el horario acordado, el turno puede reprogramarse una sola vez sin costo.',
-      '5.4. La cuenta es personal. No la compartas ni uses la de otra persona.',
-      '5.5. Tratamos tus datos personales y de salud según la Ley 25.326 y el consentimiento informado que aceptaste al registrarte. Los datos de pago los procesa Mercado Pago y se guardan separados de tu información de salud.',
-      '5.6. Aunque des de baja la suscripción, podés seguir consultando tu ficha. Para pedir el acceso, la corrección o la eliminación de tus datos, escribinos a [email de contacto].',
+      '5.2. Para empezar te pedimos que subas tus últimos análisis. Sos responsable de que lo que cargás sea tuyo y esté completo. Si no tenés análisis recientes, empezás con lo que tengas: si hace falta algún estudio, te lo indica el médico.',
+      '5.3. La cuenta es personal. No la compartas ni uses la de otra persona.',
+      '5.4. Tratamos tus datos personales y de salud según la Ley 25.326 y el consentimiento informado que aceptaste al registrarte. Los datos de pago los procesa Mercado Pago y se guardan separados de tu información de salud.',
+      '5.5. Aunque des de baja la suscripción, podés seguir consultando tu ficha. Para pedir el acceso, la corrección o la eliminación de tus datos, escribinos a [email de contacto].',
     ],
   },
   {
